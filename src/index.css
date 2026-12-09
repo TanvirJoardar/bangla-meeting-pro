@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============ Design tokens ============
+   Everything visual comes from these variables, so a new brand = edit this block (and brand.ts). */
+:root {
+  /* accent scale (default: teal). Overridden by [data-accent] below. */
+  --a50:#f0fdfa; --a100:#ccfbf1; --a200:#99f6e4; --a300:#5eead4; --a400:#2dd4bf; --a500:#14b8a6; --a600:#0d9488; --a700:#0f766e; --a800:#115e59;
+  --b50:var(--a50); --b100:var(--a100); --b200:var(--a200); --b300:var(--a300); --b400:var(--a400);
+  --b500:var(--a600); --b600:var(--a700); --b700:var(--a800); --b800:var(--a800);
+  --fill:var(--a700);                         /* solid button / bar fill */
+  --gold:#f5a524;                             /* the one warm accent: record + active line */
+  --bg:#f1f4f3; --surface:#ffffff; --border:#dde3e1; --text:#0d2b33; --ink:#0d2b33; --speaker-l:34%;
+  --n-50:#f6f8f7; --n-100:#eef2f1; --n-200:#dde3e1; --n-300:#c6d0cd; --n-400:#94a6a3; --n-500:#5b7078; --n-600:#44595f; --n-700:#2f4348; --n-800:#1b2f35; --n-900:#0d2b33;
+}
+.dark {
+  color-scheme: dark;
+  --bg:#071a1f; --surface:#0d252b; --border:#1c3f48; --text:#e9f2f1; --ink:#14414a; --speaker-l:68%; --fill:var(--a600);
+  --b50:color-mix(in srgb,var(--a500) 14%,transparent); --b100:color-mix(in srgb,var(--a500) 22%,transparent); --b200:color-mix(in srgb,var(--a500) 34%,transparent);
+  --b300:var(--a600); --b400:var(--a400); --b500:var(--a500); --b600:var(--a300); --b700:var(--a200);
+  --n-50:#10303a; --n-100:#143741; --n-200:#1c3f48; --n-300:#2c5560; --n-400:#6f8d93; --n-500:#8fa9ae; --n-600:#aac0c4; --n-700:#c4d4d6; --n-800:#dbe7e8; --n-900:#eef5f4;
+  --color-emerald-100:rgb(16 185 129 / .18); --color-emerald-700:#6ee7b7;
+  --color-red-50:rgb(239 68 68 / .12); --color-red-100:rgb(239 68 68 / .18); --color-red-700:#fca5a5;
+  --color-amber-50:rgb(245 158 11 / .12); --color-amber-100:rgb(245 158 11 / .2); --color-amber-700:#fcd34d; --color-amber-900:#fde68a;
+  --color-orange-50:rgb(249 115 22 / .12); --color-orange-800:#fdba74;
+  --color-violet-100:rgb(139 92 246 / .2); --color-violet-700:#c4b5fd;
+}
+[data-accent=indigo]{--a50:#eef2ff;--a100:#e0e7ff;--a200:#c7d2fe;--a300:#a5b4fc;--a400:#818cf8;--a500:#6366f1;--a600:#4f46e5;--a700:#4338ca;--a800:#3730a3}
+[data-accent=violet]{--a50:#f5f3ff;--a100:#ede9fe;--a200:#ddd6fe;--a300:#c4b5fd;--a400:#a78bfa;--a500:#8b5cf6;--a600:#7c3aed;--a700:#6d28d9;--a800:#5b21b6}
+[data-accent=rose]{--a50:#fff1f2;--a100:#ffe4e6;--a200:#fecdd3;--a300:#fda4af;--a400:#fb7185;--a500:#f43f5e;--a600:#e11d48;--a700:#be123c;--a800:#9f1239}
+[data-accent=sky]{--a50:#f0f9ff;--a100:#e0f2fe;--a200:#bae6fd;--a300:#7dd3fc;--a400:#38bdf8;--a500:#0ea5e9;--a600:#0284c7;--a700:#0369a1;--a800:#075985}
+
+/* Existing utility classes (blue-*, slate-*) now resolve to the tokens above. */
+@theme inline {
+  --color-blue-50:var(--b50); --color-blue-100:var(--b100); --color-blue-200:var(--b200); --color-blue-300:var(--b300); --color-blue-400:var(--b400);
+  --color-blue-500:var(--b500); --color-blue-600:var(--b600); --color-blue-700:var(--b700); --color-blue-800:var(--b800);
+  --color-slate-50:var(--n-50); --color-slate-100:var(--n-100); --color-slate-200:var(--n-200); --color-slate-300:var(--n-300); --color-slate-400:var(--n-400);
+  --color-slate-500:var(--n-500); --color-slate-600:var(--n-600); --color-slate-700:var(--n-700); --color-slate-800:var(--n-800); --color-slate-900:var(--n-900);
+  --color-ink:var(--ink);
+  --font-sans:'Plus Jakarta Sans','Noto Sans Bengali',system-ui,sans-serif;
+  --radius-lg:.625rem; --radius-xl:.75rem; --radius-2xl:.875rem; --radius-3xl:1.125rem;
+  --shadow-sm:0 1px 0 rgb(13 43 51 / .05);
+  --shadow-xl:0 24px 60px -20px rgb(7 31 38 / .45);
+}
+
+@layer base {
+  *, ::before, ::after { border-color: var(--border); }
+  html { background: var(--bg); }
+  body { font-family: var(--font-sans); background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { letter-spacing: -0.012em; }
+  input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]), select, textarea { background-color: var(--surface); color: var(--text); }
+  input[type=checkbox] { accent-color: var(--a600); }
+  :focus-visible { outline: 2px solid var(--a500); outline-offset: 2px; }
+  * { scrollbar-width: thin; scrollbar-color: var(--n-300) transparent; }
+}
+@layer components {
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: .875rem; box-shadow: 0 1px 0 rgb(13 43 51 / .04); }
+  .font-reading { font-family: 'Source Serif 4','Noto Serif Bengali',Georgia,serif; line-height: 1.75; }
+  .console { background: radial-gradient(120% 150% at 0% 0%, #12525a 0%, #0b2f37 45%, #071f26 100%); color: #e9f2f1; border: 1px solid #1c4a54; border-radius: 1rem; }
+  .gold-btn { background: var(--gold); color: #1c1403; font-weight: 800; box-shadow: inset 0 1px 0 rgb(255 255 255 / .35); }
+}
+/* unlayered so they win over utilities */
+.bg-white { background-color: var(--surface); }
+.bg-blue-600 { background-color: var(--fill); box-shadow: inset 0 1px 0 rgb(255 255 255 / .16); }
+.bg-blue-600:hover, .gold-btn:hover { filter: brightness(1.07); }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
